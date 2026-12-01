@@ -1,0 +1,33 @@
+name: Bug report
+description: Report incorrect or unexpected application behavior.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include safe, minimal steps. Do not paste credentials, customer data, or production secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and impact
+      description: Include version, affected workflow, frequency, and business impact.
+    validations:
+      required: false
+

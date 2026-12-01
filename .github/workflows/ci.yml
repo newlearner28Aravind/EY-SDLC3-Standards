@@ -1,0 +1,28 @@
+name: Framework CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate framework
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run framework checks
+        run: python -m unittest discover -s tests -v
+      - name: Validate required files and local links
+        run: python scripts/validate_framework.py
+
